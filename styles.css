@@ -1,0 +1,299 @@
+/* =========================
+   THEME
+========================= */
+
+:root {
+    --bg: #070b0a;
+    --panel: #0d1512;
+    --panel-light: #111e18;
+    --green: #00ff88;
+    --green-dim: #00b866;
+    --green-muted: #397b5b;
+    --text: #d1e7d9;
+    --text-muted: #789487;
+    --border: rgba(0, 255, 136, 0.2);
+    --glow: rgba(0, 255, 136, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 20px;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(0, 255, 136, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.025) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 0%, #10251a 0%, transparent 55%);
+    background-size: 35px 35px, 35px 35px, auto;
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+/* =========================
+   HEADINGS
+========================= */
+
+h1 {
+    text-align: center;
+    color: var(--green);
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--glow), 0 0 25px var(--glow);
+    margin: 35px 0 15px;
+}
+
+h1::before {
+    content: "> ";
+    color: var(--green-dim);
+}
+
+h2 {
+    width: fit-content;
+    margin: 0 auto 35px;
+    padding: 9px 22px;
+    color: var(--green);
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 0 0 15px var(--glow);
+}
+
+h2:empty {
+    display: none;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+#main-section {
+    width: 100%;
+    max-width: 750px;
+    min-height: 300px;
+    margin: 0 auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(13, 21, 18, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow:
+        0 0 30px rgba(0, 255, 136, 0.06),
+        inset 0 0 30px rgba(0, 255, 136, 0.015);
+}
+
+#hint-message {
+    margin-top: 20px;
+    font-weight: 800;
+}
+
+/* =========================
+   QUESTION SECTION
+========================= */
+
+#question-section {
+    width: 100%;
+    line-height: 1.8;
+}
+
+/* First paragraph: sequence or encoded message */
+
+#question-section > p:first-child {
+    margin-bottom: 22px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+    color: var(--green);
+    font-size: 19px;
+    letter-spacing: 1px;
+    background: #080e0b;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 5px;
+    box-shadow: inset 0 0 15px rgba(0, 255, 136, 0.04);
+}
+
+/* Actual question text */
+
+#question-section > p:last-child {
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* =========================
+   CRACK THE PIN CLUES
+========================= */
+
+#question-section > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+#question-section > div > p {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    background: var(--panel-light);
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.clue-num {
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    background: var(--green);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* =========================
+   ANSWER SECTION
+========================= */
+
+#answer-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+#answer-section label {
+    width: 100%;
+    color: var(--green-dim);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#answer-inp {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    color: var(--green);
+    background: #080e0b;
+    border: 1px solid var(--green-muted);
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+#answer-inp::placeholder {
+    color: #50685a;
+}
+
+#answer-inp:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+#answer-inp:focus::placeholder {
+    color: #789487;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+button {
+    padding: 13px 23px;
+    color: var(--bg);
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    color: var(--green);
+    background: transparent;
+    box-shadow: 0 0 15px var(--glow);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   RESULT MESSAGE
+========================= */
+
+#result-message {
+    min-height: 25px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        margin-top: 25px;
+        letter-spacing: 1px;
+    }
+
+    #main-section {
+        padding: 20px 16px;
+    }
+
+    #answer-section {
+        gap: 10px;
+    }
+
+    #answer-inp {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    #answer-section button {
+        width: 100%;
+    }
+
+    #question-section > p:first-child {
+        font-size: 16px;
+        padding: 15px;
+    }
+}
+
+img {
+    margin-left: 24em;
+    height: 568px;
+    width: 568px;
+}
